@@ -1,11 +1,87 @@
+*:not(dialog) {
+    margin: 0;
+}
 body {
-    font-family: sans-serif;
-    margin: 2rem;
     background: url(../assets/background-index.jpg);
     background-repeat: no-repeat;
     background-size: 100vw 100vh;
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
 }
-
-li {
-    margin-bottom: 0.5rem;
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+h1 {
+	color: var(--secondary);
+	font-size: 100px;
+	font-weight: 800;
+}
+.inverseOutline {
+	color: var(--inverseOutline);
+}
+p {
+    font-size: 12px;
+    font-weight: 400;
+}
+#commencerPartie {
+    background-color: var(--primary);
+    font-weight: 700;
+    letter-spacing: 4px;
+    border: none;
+    padding: 4px 6px;
+    font-size: 10px;
+}
+.main-div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+img {
+    max-width: 100%;
+}
+#loginDialog {
+    width: 35vw;
+    height: 25vw;
+    background-color: var(--surfaceContainer);
+    border: 2px solid var(--inversePrimary);
+    border-radius: 4px;
+}
+article {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+#closeModal {
+    background-color: var(--errorContainer);
+    color: var(--inverseOutline);
+    font-family: 14px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 2px;
+    border: none;
+    width: max-content;
+    align-self: end;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 100%;
+}
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--inverseOutline);
+    border-radius: 4px;
+}
+a {
+    color: var(--outline);
+    font-weight: 500;
 }
