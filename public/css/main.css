@@ -1,0 +1,29 @@
+:root {
+	--primary: #fba0fb;
+	--primaryContainer: #ea69f3;
+	--secondary: #40e1fc;
+	--secondaryContainer: #01c3df;
+	--tertiary: #b1ce42;
+	--tertiaryContainer: #8ea728;
+	--background: #141123;
+	--surfaceContainer: #1d1a2e;
+	--surfaceBright: #322f45;
+	--outline: #947f90;
+	--error: #ffaca3;
+	--errorContainer: #8c0813;
+	--inversePrimary: #90219d;
+	--inverseOutline: #e2d8fd;
+	--outlineVarient: #473a46;
+}
+
+.SpaceMono {
+	font-family: "Space Mono";
+}
+
+.ubuntu {
+	font-family: "Ubuntu";
+}
+
+.SpaceGrotesk {
+	font-family: "Space Grotesk";
+}
