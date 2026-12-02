@@ -1,6 +1,9 @@
 body {
     font-family: sans-serif;
     margin: 2rem;
+    background: url(../assets/background-index.jpg);
+    background-repeat: no-repeat;
+    background-size: 100vw 100vh;
 }
 
 li {
