@@ -1,7 +1,7 @@
 <?php
 
 require_once '../Config/database.php'; // go figure why that's for (it was already there), I'm just keeping it just in case
-require_once 'Language.php';
+require_once 'language.php';
 
 class LanguageModel
 {
