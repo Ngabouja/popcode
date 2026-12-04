@@ -27,11 +27,15 @@ final class Router
         $requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
         $path = '/' . trim(is_string($requestPath) ? $requestPath : '', '/');
 
-        if (isset($this->routes[$method][$path])) {
-            [$controllerClass, $action] = $this->routes[$method][$path];
-            $controller = new $controllerClass();
-            $controller->$action();
-            return;
+        foreach ($this->routes[$method] ?? [] as $route => [$controllerClass, $action]) {
+            $pattern = '#^' . preg_replace('#\{\w+\}#', '([^/]+)', $route) . '$#';
+
+            if (preg_match($pattern, $path, $matches)) {
+                array_shift($matches);
+                $controller = new $controllerClass();
+                $controller->$action(...$matches);
+                return;
+            }
         }
 
         http_response_code(404);

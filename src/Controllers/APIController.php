@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Config\Database;
+use BcMath\Number;
 use LanguageModel;
 
 require_once __DIR__ . '/../Models/LanguageModel.php';
@@ -13,11 +14,13 @@ final class APIController
 {
     private LanguageModel $model;
 
+    // Constructor
     public function __construct()
     {
         $this->model = new LanguageModel(Database::getConnection());
     }
 
+    // Get Active Languages
     public function getActiveLanguages(): void
     {
         $languages = [];
@@ -27,5 +30,28 @@ final class APIController
 
         header('Content-Type: application/json');
         echo json_encode($languages);
+    }
+
+    // Get Language By ID
+    public function getLanguageById(string $id): void
+    {
+        if (!$id) {
+            http_response_code(400);
+            echo json_encode(['error' => 'A valid ID is required']);
+            return;
+        }
+
+        $id = (int) $id;
+
+        $firstFound = $this->model->getLanguageById($id);
+
+        if (!$firstFound) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Language not found']);
+            return;
+        }
+
+        header('Content-Type: application/json');
+        echo json_encode($firstFound->getLanguageData());
     }
 }
