@@ -6,53 +6,56 @@ SET NAMES utf8mb4;
 
 -- I had to search online to improve the creation thingy (I have an obsession with precision)
 
-CREATE TABLE IF NOT EXISTS langage (
-  id                INT AUTO_INCREMENT PRIMARY KEY,
-  nom               VARCHAR(50) UNIQUE NOT NULL,
-  libelle           VARCHAR(20) NOT NULL,
-  description       VARCHAR(1023),
-  logo              VARCHAR(255),
-  points            TINYINT UNSIGNED NOT NULL DEFAULT 0,
-  actif             BOOLEAN NOT NULL DEFAULT TRUE,
-  date_creation     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  date_modification TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS partie (
+CREATE TABLE IF NOT EXISTS utilisateur (
     id              INT AUTO_INCREMENT PRIMARY KEY,
-    id_utilisateur  INT,
-    points          TINYINT UNSIGNED NOT NULL DEFAULT 0,
-    nb_erreurs      TINYINT UNSIGNED NOT NULL DEFAULT 0,
-    won             BOOLEAN,
-    date_debut      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    date_fin        TIMESTAMP,
-    FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id)
-);
-
-CREATE TABLE IF NOT EXISTS date_trouves (
-    date        TIMESTAMP NOT NULL,
-    id_langage  INT,
-    id_partie   INT,
-    FOREIGN KEY (id_langage) REFERENCES langage(id),
-    FOREIGN KEY (id_partie) REFERENCES partie(id)
-);
-
-CREATE TABLE IF NOT EXISTS alternative (
-    id          INT AUTO_INCREMENT PRIMARY KEY,
-    valeur      VARCHAR(50) UNIQUE NOT NULL,
-    id_langage  INT,
-    FOREIGN KEY (id_langage) REFERENCES langage(id)
+    pseudo          VARCHAR(30) UNIQUE NOT NULL,
+    date_creation   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP -- sets to the current timestamp on creation
 );
 
 CREATE TABLE IF NOT EXISTS administrateur (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     email           VARCHAR(191) UNIQUE NOT NULL,
     mot_de_passe    VARCHAR(255) NOT NULL,
-    date_creation   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    date_creation   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP -- sets to the current timestamp on creation
 );
 
-CREATE TABLE IF NOT EXISTS utilisateur (
-    id              INT AUTO_INCREMENT PRIMARY KEY,
-    pseudo          VARCHAR(30) UNIQUE NOT NULL,
-    date_creation   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS langage (
+    id                INT AUTO_INCREMENT PRIMARY KEY,
+    nom               VARCHAR(50) UNIQUE NOT NULL,
+    libelle           VARCHAR(20) NOT NULL,
+    description       VARCHAR(1023) NOT NULL DEFAULT '',
+    logo              VARCHAR(255) NOT NULL DEFAULT '',
+    points            TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    actif             BOOLEAN NOT NULL DEFAULT TRUE,
+    date_creation     TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, -- sets to the current timestamp on creation
+    date_modification TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP -- sets to the current timestamp on creation & anytime anyting is updated
 );
+
+CREATE TABLE IF NOT EXISTS partie (
+    id              INT AUTO_INCREMENT PRIMARY KEY,
+    id_utilisateur  INT NULL,
+    points          TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    nb_erreurs      TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    won             BOOLEAN NULL DEFAULT NULL,
+    date_debut      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, -- sets to the current timestamp on creation
+    date_fin        TIMESTAMP NULL DEFAULT NULL, -- null by default
+    FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id)
+);
+
+CREATE TABLE IF NOT EXISTS alternative (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    valeur      VARCHAR(50) UNIQUE NOT NULL,
+    id_langage  INT NOT NULL,
+    FOREIGN KEY (id_langage) REFERENCES langage(id) ON DELETE CASCADE -- if langage go bye bye, alternative go bye bye too
+);
+
+CREATE TABLE IF NOT EXISTS date_trouves (
+    date        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_langage  INT NOT NULL,
+    id_partie   INT NOT NULL,
+    PRIMARY KEY (id_partie, id_langage),
+    FOREIGN KEY (id_langage) REFERENCES langage(id),
+    FOREIGN KEY (id_partie) REFERENCES partie(id) ON DELETE CASCADE -- if partie go bye bye, date trouves go bye bye too
+);
+
+-- also, ts wasn't made by ai, I wrote allat + the comments myself lmao
