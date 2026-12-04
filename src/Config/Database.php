@@ -17,7 +17,11 @@ final class Database
             $user = getenv('DB_USER');
             $password = getenv('DB_PASSWORD');
 
-            if ($dsn === false || $user === false || $password === false) {
+            if (!$password) {
+                $password = '';
+            }
+
+            if (!$dsn || !$user) {
                 throw new \RuntimeException(
                     'Configurez les variables d’environnement DB_DSN, DB_USER et DB_PASSWORD.'
                 );

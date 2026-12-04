@@ -1,6 +1,6 @@
 <?php
 
-class Language
+final class Language
 {
     private int $id; // Language ID
     private string $name; // Internal Name

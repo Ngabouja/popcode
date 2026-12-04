@@ -1,88 +1,94 @@
 <?php
 
-// declare(strict_types=1);
+declare(strict_types=1);
 
-// require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
 // use App\Controllers\HomeController;
-// use App\Core\Router;
+use App\Core\Router;
+use App\Controllers\APIController;
 
-// $router = new Router();
+$router = new Router();
 // $router->get('/', [HomeController::class, 'index']);
 // $router->get('/api/items', [HomeController::class, 'getItemsApi']);
-// $router->dispatch();
+$router->get('/api/languages', [APIController::class, 'getActiveLanguages']);
+
+if (str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/api/')) {
+    $router->dispatch();
+    exit;
+}
 // 
 ?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-     <meta charset="UTF-8">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <title>Document</title>
-     <!-- Icon de la page -->
-     <link
-          rel="shortcut icon"
-          href="/public/assets/logo-pop-code.png"
-          type="image/x-icon" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Icon de la page -->
+    <link
+        rel="shortcut icon"
+        href="/public/assets/logo-pop-code.png"
+        type="image/x-icon" />
 
-     <!-- Css globale -->
-     <link rel="stylesheet" href="css/main.css" />
+    <!-- Css globale -->
+    <link rel="stylesheet" href="css/main.css" />
 
-     <!-- Css de la page -->
-     <link rel="stylesheet" href="css/style.css" />
+    <!-- Css de la page -->
+    <link rel="stylesheet" href="css/style.css" />
 
-     <!-- Font "Space Grotesk" -->
-     <link rel="preconnect" href="https://fonts.googleapis.com" />
-     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-     <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
-          rel="stylesheet" />
+    <!-- Font "Space Grotesk" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+        rel="stylesheet" />
 
-     <!-- Font "Ubuntu" -->
-     <link rel="preconnect" href="https://fonts.googleapis.com" />
-     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-     <link
-          href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
-          rel="stylesheet" />
+    <!-- Font "Ubuntu" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet" />
 
-     <!-- Font "Space Mono" -->
-     <link rel="preconnect" href="https://fonts.googleapis.com" />
-     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-     <link
-          href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-          rel="stylesheet" />
+    <!-- Font "Space Mono" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet" />
 </head>
 
 <body>
-     <main>
-          <img src="assets/logo-pop-code.png" alt="popcorde logo">
-          <h1 class="SpaceMono">27</h1>
-          <div class="main-div">
-               <p class="ubuntu inverseOutline">REFERENCES DE</p>
-               <p class="ubuntu inverseOutline">LANGAGES DE PROGRAMMATION</p>
-               <p class="ubuntu inverseOutline">A RETROUVER</p>
-          </div>
-          <button class="SpaceGrotesk inverseOutline" id="commencerPartie">COMMENCER UNE PARTIE</button>
-     </main>
-     <dialog id="loginDialog">
-          <article>
-               <button id="closeModal">x</button>
-               <form action="POST">
-                    <label for="username" class="SpaceGrotesk">
-                         Nom d'utilisateur
-                         <input type="text" id="username" class="SpaceGrotesk">
-                    </label>
-                    <label for="password" class="SpaceGrotesk">
-                         Mot de passe
-                         <input type="password" id="password" class="SpaceGrotesk">
-                    </label>
-               </form>
-               <a href="" class="ubuntu">Continuer en tant qu'invité</a>
-          </article>
-     </dialog>
-     <script src="js/app.js">
-     </script>
+    <main>
+        <img src="assets/logo-pop-code.png" alt="popcorde logo">
+        <h1 class="SpaceMono">27</h1>
+        <div class="main-div">
+            <p class="ubuntu inverseOutline">REFERENCES DE</p>
+            <p class="ubuntu inverseOutline">LANGAGES DE PROGRAMMATION</p>
+            <p class="ubuntu inverseOutline">A RETROUVER</p>
+        </div>
+        <button class="SpaceGrotesk inverseOutline" id="commencerPartie">COMMENCER UNE PARTIE</button>
+    </main>
+    <dialog id="loginDialog">
+        <article>
+            <button id="closeModal">x</button>
+            <form action="POST">
+                <label for="username" class="SpaceGrotesk">
+                    Nom d'utilisateur
+                    <input type="text" id="username" class="SpaceGrotesk">
+                </label>
+                <label for="password" class="SpaceGrotesk">
+                    Mot de passe
+                    <input type="password" id="password" class="SpaceGrotesk">
+                </label>
+            </form>
+            <a href="" class="ubuntu">Continuer en tant qu'invité</a>
+        </article>
+    </dialog>
+    <script src="js/app.js">
+    </script>
 </body>
 
 </html>

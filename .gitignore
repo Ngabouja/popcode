@@ -2,3 +2,5 @@
 .vscode/
 placeholder/
 /oldContent/
+.htaccess
+composer.lock
