@@ -1,4 +1,5 @@
 :root {
+	/* Color */
 	--primary: #fba0fb;
 	--primaryContainer: #ea69f3;
 	--secondary: #40e1fc;
@@ -14,6 +15,7 @@
 	--inversePrimary: #90219d;
 	--inverseOutline: #e2d8fd;
 	--outlineVarient: #473a46;
+	--white: #ffffff;
 }
 
 .SpaceMono {
@@ -27,4 +29,3 @@
 .SpaceGrotesk {
 	font-family: "Space Grotesk";
 }
-

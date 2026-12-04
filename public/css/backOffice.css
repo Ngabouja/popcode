@@ -1,3 +1,74 @@
 body {
 	background-color: var(--background);
+	color: var(--white);
+	margin: 0px;
+}
+
+header {
+	background-color: var(--surfaceContainer);
+	width: 15%;
+	border-right: 1px solid var(--outline);
+	height: 100vh;
+	padding: 24px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.logo {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+}
+
+.logo div {
+	h2 {
+		margin: 0px;
+		font-family: "Space Grotesk";
+		font-weight: 600;
+	}
+	h3 {
+		margin: 0px;
+		color: var(--secondary);
+		font-family: "Space Mono";
+		font-weight: 400;
+	}
+}
+
+.linksContainer {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.linksContainer button {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 16px;
+	border-radius: 10px;
+	border: 1px solid var(--secondaryContainer);
+	color: var(--secondary);
+	background-color: var(--surfaceBright);
+	font-family: "Space Grotesk";
+	font-weight: 600;
+}
+
+.linksContainer a {
+	color: var(--inverseSurface);
+	text-decoration: none;
+	font-weight: 600;
+	font-family: "Space Grotesk";
+}
+
+.navigationBox {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 32px;
+}
+
+a:hover {
+	text-decoration: underline;
 }
