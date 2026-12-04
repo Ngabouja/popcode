@@ -32,18 +32,20 @@ final class APIController
         echo json_encode($languages);
     }
 
-    // Get Language By ID
-    public function getLanguageById(string $id): void
+    // Get Language By Info
+    public function getLanguageByInfo(string $info): void
     {
-        if (!$id) {
+        if (!$info) {
             http_response_code(400);
             echo json_encode(['error' => 'A valid ID is required']);
             return;
         }
 
-        $id = (int) $id;
-
-        $firstFound = $this->model->getLanguageById($id);
+        if (ctype_digit($info)) {
+            $firstFound = $this->model->getLanguageById((int) $info);
+        } else {
+            $firstFound = $this->model->getLanguageByName($info);
+        }
 
         if (!$firstFound) {
             http_response_code(404);

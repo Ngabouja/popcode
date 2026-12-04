@@ -12,7 +12,7 @@ $router = new Router();
 // $router->get('/', [HomeController::class, 'index']);
 // $router->get('/api/items', [HomeController::class, 'getItemsApi']);
 $router->get('/api/languages', [APIController::class, 'getActiveLanguages']);
-$router->get('/api/languages/{id}', [APIController::class, 'getLanguageById']);
+$router->get('/api/languages/{info}', [APIController::class, 'getLanguageByInfo']);
 
 if (str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/api/')) {
     $router->dispatch();
