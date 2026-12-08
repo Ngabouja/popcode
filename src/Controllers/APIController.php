@@ -316,7 +316,8 @@ final class APIController
         // return the new round
         http_response_code(201);
         echo json_encode([
-            "message" => $result["new"] ? "Created round with UUID " . $roundData["uuid"] . " as " . $userInfo : "Continued round with UUID " . $roundData["uuid"] . " as " . $userInfo
+            "message" => $result["new"] ? "Created round with UUID " . $roundData["uuid"] . " as " . $userInfo : "Continued round with UUID " . $roundData["uuid"] . " as " . $userInfo,
+            "data" => $roundData
         ]);
     }
 }
