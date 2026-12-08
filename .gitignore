@@ -4,3 +4,4 @@ placeholder/
 /oldContent/
 .htaccess
 composer.lock
+/storage/

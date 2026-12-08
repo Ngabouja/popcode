@@ -1,3 +1,5 @@
+DROP DATABASE IF EXISTS popcode -- to be removed once the final database is set
+
 CREATE DATABASE IF NOT EXISTS popcode
 CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 
@@ -23,7 +25,7 @@ CREATE TABLE IF NOT EXISTS langage (
     id                INT AUTO_INCREMENT PRIMARY KEY,
     nom               VARCHAR(50) UNIQUE NOT NULL,
     libelle           VARCHAR(20) NOT NULL,
-    description       VARCHAR(1023) NOT NULL DEFAULT '',
+    description       TEXT NOT NULL DEFAULT '',
     logo              VARCHAR(255) NOT NULL DEFAULT '',
     points            TINYINT UNSIGNED NOT NULL DEFAULT 0,
     actif             BOOLEAN NOT NULL DEFAULT TRUE,
