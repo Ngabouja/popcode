@@ -90,14 +90,13 @@ final class LanguageModel
     public function createLanguage(array $languageData): Language
     {
         // Create the language in da database
-        $sql = "INSERT INTO langage (nom, libelle, description, logo, points, actif) VALUES (?, ?, ?, ?, ?, TRUE)";
+        $sql = "INSERT INTO langage (nom, libelle, description, logo, actif) VALUES (?, ?, ?, ?, TRUE)";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
             $languageData['name'],
             $languageData['displayName'],
             $languageData['description'],
-            $languageData['logo'],
-            $languageData['points']
+            $languageData['logo']
         ]);
 
         // Get the ID of da new created language
@@ -114,7 +113,7 @@ final class LanguageModel
             $languageData['displayName'],
             $languageData['description'],
             $languageData['logo'],
-            $languageData['points'],
+            0,
             $alternatives,
             true
         );

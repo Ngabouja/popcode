@@ -21,6 +21,24 @@ final class Router
         $this->routes['POST'][$path] = $callback;
     }
 
+    /** @param array{class-string, string} $callback */
+    public function put(string $path, array $callback): void
+    {
+        $this->routes['PUT'][$path] = $callback;
+    }
+
+    /** @param array{class-string, string} $callback */
+    public function patch(string $path, array $callback): void
+    {
+        $this->routes['PATCH'][$path] = $callback;
+    }
+
+    /** @param array{class-string, string} $callback */
+    public function delete(string $path, array $callback): void
+    {
+        $this->routes['DELETE'][$path] = $callback;
+    }
+
     public function dispatch(): void
     {
         $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
