@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS utilisateur (
 
 CREATE TABLE IF NOT EXISTS administrateur (
     uuid            CHAR(36) UNIQUE PRIMARY KEY NOT NULL,
+    pseudo          VARCHAR(20) UNIQUE NOT NULL,
     email           VARCHAR(191) UNIQUE NOT NULL,
     mot_de_passe    VARCHAR(255) NOT NULL,
     date_creation   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP -- sets to the current timestamp on creation
@@ -42,7 +43,7 @@ CREATE TABLE IF NOT EXISTS partie (
     won             BOOLEAN NULL DEFAULT NULL,
     date_debut      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, -- sets to the current timestamp on creation
     date_fin        TIMESTAMP NULL DEFAULT NULL, -- null by default
-    FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(id)
+    FOREIGN KEY (id_utilisateur) REFERENCES utilisateur(uuid)
 );
 
 CREATE TABLE IF NOT EXISTS alternative (
