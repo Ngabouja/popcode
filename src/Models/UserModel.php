@@ -37,8 +37,11 @@ class UserModel
         );
     }
 
-    public function getUserByUUID(string $UUID)
+    public function getUserByUUID(string|null $UUID)
     {
+        // if no UUID is provided, directly return null
+        if ($UUID === null) return null;
+
         // Search for any user with selected UUID
         $stmt = $this->pdo->prepare("SELECT * FROM utilisateur WHERE uuid = ?");
         $stmt->execute([$UUID]);
