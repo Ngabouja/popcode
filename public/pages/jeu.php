@@ -42,7 +42,9 @@
   </head>
   <body>
     <main class="scene">
-      <canvas></canvas>
+      <div class="zoom">
+            <img class="media" src="../assets/room.jpg" alt="test1">
+        </div>
     </main>
 
     <header>
@@ -77,7 +79,7 @@
       </div>
     </header>
 
-    <div class="panel zoom">
+    <div class="panel zoom_old">
       <span class="vertical-label">Zoom</span>
       <button type="button" aria-label="Zoomer">+</button>
       <input
@@ -89,6 +91,16 @@
       />
       <button type="button" aria-label="Dézoomer">−</button>
     </div>
+
+    <!-- <div class="zoomControls">
+            <div class="zoomControl">-</div>
+            <div class="zoomBar">
+                <div class="zoomInitialBar"></div>
+                <div class="zoomProgress"></div>
+            </div>
+            <div class="zoomControl">+</div>
+            <div class="zoomText">Zoom</div>
+        </div> -->
 
     <footer>
       <button type="button" class="panel btn">
@@ -119,5 +131,6 @@
         <a href="#" class="legal">Mentions légales</a>
       </div>
     </footer>
+    <script src="../js/zoom.js"></script>
   </body>
 </html>
