@@ -4,7 +4,10 @@ body {
   margin: 0px;
   display: flex;
 }
-
+main {
+  width: 100%;
+  padding: 32px;
+}
 header {
   background-color: var(--surfaceContainer);
   width: 15%;
@@ -88,4 +91,44 @@ a:hover {
 }
 hr {
   width: 100%;
+}
+article {
+  width: 100%;
+  display: flex;
+  gap: 36px;
+}
+.card1 {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f1c35;
+}
+.card2 {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  background-color: #1f1c35;
+}
+section {
+  width: 100%;
+}
+.titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.add {
+  height: max-content;
+  padding: 16px;
+  background-color: var(--primary);
+  border: none;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #0e0b23;
+  border: 1px solid #504250;
+  padding: 16px;
+  border-radius: 8px;
 }
