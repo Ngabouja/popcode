@@ -1,4 +1,4 @@
-DROP DATABASE IF EXISTS popcode -- to be removed once the final database is set
+DROP DATABASE IF EXISTS popcode; -- to be removed once the final database is set
 
 CREATE DATABASE IF NOT EXISTS popcode
 CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
@@ -9,13 +9,14 @@ SET NAMES utf8mb4;
 -- I had to search online to improve the creation thingy (I have an obsession with precision)
 
 CREATE TABLE IF NOT EXISTS utilisateur (
-    id              INT AUTO_INCREMENT PRIMARY KEY,
-    pseudo          VARCHAR(30) UNIQUE NOT NULL,
+    uuid            CHAR(36) UNIQUE PRIMARY KEY NOT NULL,
+    pseudo          VARCHAR(20) UNIQUE NOT NULL,
+    mot_de_passe    VARCHAR(255) NOT NULL,
     date_creation   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP -- sets to the current timestamp on creation
 );
 
 CREATE TABLE IF NOT EXISTS administrateur (
-    id              INT AUTO_INCREMENT PRIMARY KEY,
+    uuid            CHAR(36) UNIQUE PRIMARY KEY NOT NULL,
     email           VARCHAR(191) UNIQUE NOT NULL,
     mot_de_passe    VARCHAR(255) NOT NULL,
     date_creation   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP -- sets to the current timestamp on creation
@@ -61,3 +62,10 @@ CREATE TABLE IF NOT EXISTS date_trouves (
 );
 
 -- also, ts wasn't made by ai, I wrote allat + the comments myself lmao
+
+-- shared account for guests, so they can play without having to create an account while the server is still able to communicate
+INSERT INTO utilisateur (uuid, pseudo, mot_de_passe) VALUES(
+    '00000000-0000-0000-0000-000000000000',
+    'Guest',
+    ''
+);

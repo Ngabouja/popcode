@@ -13,7 +13,12 @@ $router->get('/api/languages', [APIController::class, 'getActiveLanguages']);
 $router->get('/api/languages/{info}', [APIController::class, 'getLanguageByInfo']);
 $router->post('/api/languages', [APIController::class, 'createLanguage']);
 
+$router->post('/api/users', [APIController::class, 'createUser']);
+$router->post('/api/auth/login', [APIController::class, 'authUser']);
+$router->post('/api/logout', [APIController::class, 'logout']);
+
 header("Access-Control-Allow-Origin: http://127.0.0.1:5500");
+header("Access-Control-Allow-Credentials: true");
 header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
 header("Access-Control-Allow-Headers: Content-Type, UUID");
 
@@ -24,6 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 if (str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/api/')) {
     header('Content-Type: application/json; charset=utf-8');
+    session_start();
     $router->dispatch();
     exit;
 }

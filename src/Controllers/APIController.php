@@ -5,28 +5,33 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Config\Database;
-use BcMath\Number;
 use LanguageModel;
+use UserModel;
 use PDOException;
 use RuntimeException;
 
 require_once __DIR__ . '/../Models/LanguageModel.php';
+require_once __DIR__ . '/../Models/UserModel.php';
 
 final class APIController
 {
-    private LanguageModel $model;
+    private LanguageModel $languageModel;
+    private UserModel $userModel;
 
     // Constructor
     public function __construct()
     {
-        $this->model = new LanguageModel(Database::getConnection());
+        $this->languageModel = new LanguageModel(Database::getConnection());
+        $this->userModel = new UserModel(Database::getConnection());
     }
+
+    // -- Languages --
 
     // Get Active Languages
     public function getActiveLanguages(): void
     {
         $languages = [];
-        foreach ($this->model->getActiveLanguages() as $language) {
+        foreach ($this->languageModel->getActiveLanguages() as $language) {
             $languages[] = $language->getLanguageData();
         }
 
@@ -43,9 +48,9 @@ final class APIController
         }
 
         if (ctype_digit($info)) {
-            $firstFound = $this->model->getLanguageById((int) $info);
+            $firstFound = $this->languageModel->getLanguageById((int) $info);
         } else {
-            $firstFound = $this->model->getLanguageByName($info);
+            $firstFound = $this->languageModel->getLanguageByName($info);
         }
 
         if (!$firstFound) {
@@ -94,7 +99,7 @@ final class APIController
         $info['logo'] = $filename;
 
         try {
-            $this->model->createLanguage($info);
+            $this->languageModel->createLanguage($info);
         } catch (PDOException $err) {
             http_response_code(500);
             echo json_encode(['error' => 'Internal Server Error']);
@@ -103,5 +108,100 @@ final class APIController
 
         http_response_code(201);
         echo json_encode($info);
+    }
+
+    // -- Users --
+
+    public function createUser(): void
+    {
+        $info = json_decode(file_get_contents('php://input'), true);
+
+        if (!is_array($info)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Invalid JSON body']);
+            return;
+        }
+
+        $username = trim($info['username']);
+        $password = trim($info["password"]);
+
+        // Validate username
+        if (!preg_match('/^[a-zA-Z0-9_-]{3,20}$/', $username)) {
+            http_response_code(422);
+            echo json_encode([
+                'error' => 'Invalid username',
+                'message' => 'Username must be 3-20 characters long and contain only letters, numbers, underscores and hyphens.'
+            ]);
+            return;
+        }
+
+        // secure password or die
+        if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%#*?&])[A-Za-z\d@$!%#*?&]{8,}$/', $password)) {
+            http_response_code(422);
+            echo json_encode([
+                'error' => 'Invalid password',
+                'message' => 'Password must contain at least 8 characters, one uppercase letter, one lowercase letter, one number and one special character.'
+            ]);
+            return;
+        }
+
+        $info['username'] = $username;
+        $info['password'] = $password;
+
+        try {
+            $this->userModel->createAccount($info);
+        } catch (PDOException $err) {
+            http_response_code(500);
+            echo json_encode(['error' => 'Internal Server Error']);
+            return;
+        }
+
+        http_response_code(201);
+        echo json_encode([
+            "message" => "Account with username \"" . $info["username"] . "\" was created successfully"
+        ]);
+    }
+
+    // Authentificate user
+    public function authUser(): void
+    {
+        $credentials = json_decode(file_get_contents('php://input'), true);
+
+        if (
+            !is_array($credentials)
+            || !isset($credentials['username'], $credentials['password'])
+            || !is_string($credentials['username'])
+            || !is_string($credentials['password'])
+        ) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Username and Password are required']);
+            return;
+        }
+
+        $username = trim($credentials['username']);
+        $password = $credentials['password'];
+
+        $account = $this->userModel->getUserByName($username);
+
+        if (!$account || !password_verify($password, $account->getPasswordHash())) {
+            http_response_code(401);
+            echo json_encode(['error' => 'Invalid credentials']);
+            return;
+        }
+
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = $account->getUUID();
+
+        echo json_encode([
+            'id' => $account->getUUID(),
+            'username' => $account->getUsername(),
+        ]);
+    }
+
+    // Log out, gen the smallest code
+    public function logout(): void
+    {
+        session_destroy();
+        http_response_code(204);
     }
 }
