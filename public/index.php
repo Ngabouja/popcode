@@ -85,7 +85,7 @@ if (str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/api/')) {
                     <input type="password" id="password" class="SpaceGrotesk">
                 </label>
             </form>
-            <a href="pages/jeu.html" class="ubuntu">Continuer en tant qu'invité</a>
+            <a href="pages/jeu.php" class="ubuntu">Continuer en tant qu'invité</a>
         </article>
     </dialog>
     <script src="js/app.js">

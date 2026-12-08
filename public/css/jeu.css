@@ -14,11 +14,30 @@ body {
   position: fixed;
   inset: 0;
 }
-.scene canvas {
-  background: url(../assets/room.jpg);
-  background-size: 100vw 100vh;
-  width: 100vw;
+
+main .zoom {
+  background-color: rgb(221, 221, 221);
+  height: 100%;
+  margin: auto;
+  overflow: hidden;
+  width: 100%;
+}
+main .zoom .media {
+  inset: 0px;
+  display: block;
+  margin: auto;
+  width: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+main {
   height: 100vh;
+  margin: 0px auto;
+  max-width: 100%;
+  width: 100vw;
+  animation: name-of-animation 1s;
+  -webkit-animation: gameEntrance 1s;
 }
 
 button,
@@ -165,7 +184,47 @@ header {
 }
 
 /* Zoom */
-.zoom {
+
+/* .zoomControls {
+  position: absolute;
+  left: -80px;
+  bottom: 115px;
+  display: flex;
+  align-items: center;
+  transform: rotate(-90deg);
+}
+.zoomControl {
+  color: rgb(255, 255, 255);
+  margin: 0px 10px;
+  transform: rotate(-90deg);
+}
+
+.zoomText {
+  color: rgb(10, 239, 247);
+  text-transform: uppercase;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.zoomBar {
+  position: relative;
+  width: 130px;
+  height: 1px;
+  overflow: hidden;
+}
+.zoomInitialBar {
+  background: rgb(255, 255, 255);
+  width: 100%;
+  height: 1px;
+}
+.zoomProgress {
+  width: 5%;
+  background: rgb(10, 239, 247);
+  height: 1px;
+  top: 0px;
+  position: absolute;
+} */
+
+.zoom_old {
   position: fixed;
   left: 32px;
   bottom: 115px;
@@ -178,14 +237,14 @@ header {
   gap: 12px;
 }
 
-.zoom button {
+.zoom_old button {
   background: none;
   border: 0;
   font-size: 16px;
   line-height: 1;
 }
 
-.zoom input {
+.zoom_old input {
   -webkit-appearance: none;
   appearance: none;
   writing-mode: vertical-lr;
@@ -197,7 +256,7 @@ header {
     center / 2px 100% no-repeat;
 }
 
-.zoom input::-webkit-slider-thumb {
+.zoom_old input::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 11px;
   height: 11px;
@@ -205,7 +264,7 @@ header {
   background: var(--secondary);
 }
 
-.zoom input::-moz-range-thumb {
+.zoom_old input::-moz-range-thumb {
   width: 11px;
   height: 11px;
   border: 0;
@@ -213,7 +272,7 @@ header {
   background: var(--secondary);
 }
 
-.zoom input::-moz-range-track {
+.zoom_old input::-moz-range-track {
   background: transparent;
 }
 
