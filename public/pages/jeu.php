@@ -41,6 +41,15 @@
     />
   </head>
   <body>
+    <dialog class="saisie" aria-label="Saisie d’un langage" id="languageDialog">
+    <form method="dialog">
+      <button class="saisie__close" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1l22 22M23 1L1 23"/></svg>
+      </button>
+    </form>
+    <input class="saisie__input" type="text" aria-label="Nom du langage" autocomplete="off" autocapitalize="off" spellcheck="false" id="languageInput">
+    <p class="saisie__hint">Tape un nom de langage de programmation</p>
+  </dialog>
     <main class="scene">
       <div class="zoom">
             <img class="media" src="../assets/room.jpg" alt="test1">
@@ -132,5 +141,6 @@
       </div>
     </footer>
     <script src="../js/zoom.js"></script>
+    <script src="../js/jeu.js"></script>
   </body>
 </html>

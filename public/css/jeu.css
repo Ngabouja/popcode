@@ -276,7 +276,6 @@ header {
   background: transparent;
 }
 
-/* Pied de page */
 footer {
   position: fixed;
   left: 32px;
@@ -310,4 +309,72 @@ footer {
 
 .legal:hover {
   color: var(--white);
+}
+
+.saisie {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: color-mix(in srgb, #000 82%, transparent);
+  color: var(--white);
+}
+
+.saisie[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.saisie::backdrop {
+  background: transparent;
+}
+
+.saisie__close {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: 0;
+  color: var(--primary);
+}
+
+.saisie__close svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1;
+}
+
+.saisie__input {
+  width: 90%;
+  background: none;
+  border: 0;
+  color: var(--white);
+  caret-color: var(--outline);
+  font:
+    400 clamp(32px, 4vw, 52px)/1.2 "Space Grotesk",
+    system-ui,
+    sans-serif;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* le curseur clignotant suffit à montrer le focus */
+.saisie__input:focus-visible {
+  outline: none;
+}
+
+.saisie__hint {
+  padding: 0 16px;
+  font-size: 11px;
+  letter-spacing: 0.45em;
+  text-align: center;
+  text-transform: uppercase;
 }
