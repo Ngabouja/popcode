@@ -1,3 +1,8 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
 body {
   background-color: var(--background);
   color: var(--white);
@@ -7,6 +12,9 @@ body {
 main {
   width: 100%;
   padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 header {
   background-color: var(--surfaceContainer);
@@ -102,12 +110,21 @@ article {
   display: flex;
   flex-direction: column;
   background-color: #1f1c35;
+  padding: 16px;
+  gap: 36px;
+
+  border: 1px solid #504250;
+  border-radius: 16px;
 }
 .card2 {
   width: 30%;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   background-color: #1f1c35;
+  padding: 16px;
+  border: 1px solid #504250;
+  border-radius: 16px;
 }
 section {
   width: 100%;
@@ -122,6 +139,8 @@ section {
   padding: 16px;
   background-color: var(--primary);
   border: none;
+  border-radius: 8px;
+  color: #570067;
 }
 .search {
   display: flex;
@@ -130,5 +149,87 @@ section {
   background-color: #0e0b23;
   border: 1px solid #504250;
   padding: 16px;
+  border-radius: 8px;
+}
+.title-card1 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.title2-card1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.increment {
+  display: flex;
+  width: 20%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bottom-card1 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#delete-life {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.top-card2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.middle-card2 {
+  display: flex;
+  flex-direction: column;
+}
+.bottom-card2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0 0 0;
+  border-top: 1px solid #504250;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #504250;
+  border-radius: 16px;
+}
+
+td {
+  text-align: center;
+}
+thead {
+  background: #1b1831;
+  border-bottom: 1px solid #504250;
+}
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.add-delete {
+  display: flex;
+  justify-content: center;
+  padding: 16px 18px;
+  border: 1px solid #504250;
+  background: #0e0b23;
+  color: #e5deff;
+  border-radius: 8px;
+}
+.nombre {
+  font-weight: 700;
+  color: #5de6ff;
+}
+.choice {
+  color: #d4c1d2;
+  background-color: #1b1831;
+  border: 1px solid #504250;
+  padding: 12px;
   border-radius: 8px;
 }

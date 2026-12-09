@@ -33,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
       rel="stylesheet"
     />
-
+    <!-- l'hypergamie ma tuer wallah btw je suis un glucide -->
     <!-- Font "Space Mono" -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -171,47 +171,56 @@
         </div>
         <article>
           <div class="card1">
-            <div>
-              <h2>nombre de vies par partie</h2>
-              <p class="actif"></p>
+            <div class="title2-card1">
+              <div class="title-card1">
+                <h2>nombre de vies par partie</h2>
+                <p>
+                  Définit le nombre d'erreurs tolérées avant l'affichage de
+                  l'interface « Recommencer ».
+                </p>
+              </div>
+              <p class="actif">actif</p>
             </div>
-            <p>
-              Définit le nombre d'erreurs tolérées avant l'affichage de
-              l'interface « Recommencer ».
-            </p>
-            <div>
-              <button>-</button>
-              <div>
+            <div class="increment">
+              <button class="add-delete">-</button>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                "
+              >
                 <p class="nombre">3</p>
                 <p>vie</p>
               </div>
-              <button>+</button>
+              <button class="add-delete">+</button>
             </div>
-            <div>
-              <button>1 vie (hardcore)</button><button>3 vies(classique)</button
-              ><button>5 vie (Decouverte)</button>
+            <div style="display: flex; align-items: center; gap: 8px">
+              <button class="choice">1 vie (hardcore)</button
+              ><button class="choice">3 vies(classique)</button
+              ><button class="choice">5 vie (Decouverte)</button>
             </div>
             <hr />
-            <div>
-              <label for="checkbox"
+            <div class="bottom-card1">
+              <label id="delete-life" for="checkbox"
                 ><input type="checkbox" id="checkbox" />
                 <p>retirer une vie en cas de mauvaise reponse</p></label
               >
 
-              <button>enregister les vies</button>
+              <button class="add">ENREGISTRER LES VIES</button>
             </div>
           </div>
           <div class="card2">
-            <div>
+            <div class="top-card2">
               <h4>references actives</h4>
-              <p>&lt; &gt;</p>
+              <p style="color: #f8acff; font-weight: 600">&lt; &gt;</p>
             </div>
-            <div>
+            <div class="middle-card2">
               <p>27/27</p>
               <p>27 zones liées dans la scène</p>
             </div>
-            <hr />
-            <div>
+
+            <div class="bottom-card2">
               <p>affichage HUD</p>
               <p>X X X</p>
             </div>
