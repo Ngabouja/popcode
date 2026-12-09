@@ -100,8 +100,6 @@ final class RoundController
         $fetchedLang = $this->languageModel->getLanguageByName(strtolower($userInput));
         $isActive = false;
 
-
-
         $activeLanguages = $this->languageModel->getActiveLanguages();
 
         if ($fetchedLang) {
@@ -113,10 +111,12 @@ final class RoundController
             }
         }
 
+        $isFound = $this->model->checkFoundLanguage($round, $fetchedLang);
+
         if ($fetchedLang === null || !$isActive) {
             $round->updateErrors("add", 1);
         } else {
-            if (!$this->model->checkFoundLanguage($round, $fetchedLang)) {
+            if (!$isFound) {
                 $round->updatePoints("add", 1);
                 $this->model->updateFoundLanguage($round, $fetchedLang);
             }
@@ -128,7 +128,10 @@ final class RoundController
         // return the round
         http_response_code(200);
         echo json_encode([
-            "data" => $round->getRoundData()
+            "data" => [
+                "round" => $round->getRoundData(),
+                "language" => $isActive && !$isFound ? $fetchedLang->getLanguageData() ?? null : null
+            ]
         ]);
     }
 }
