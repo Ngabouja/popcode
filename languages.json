@@ -1,0 +1,164 @@
+[
+	{
+		"language": "assembly",
+		"description": "",
+		"image": "assembly 1.png",
+		"point": 1
+	},
+	{
+		"language": "bash",
+		"description": "",
+		"image": "bash 1.png",
+		"point": 1
+	},
+	{
+		"language": "c",
+		"description": "",
+		"image": "c 1.png",
+		"point": 1
+	},
+	{
+		"language": "c++",
+		"description": "",
+		"image": "c++ 1.png",
+		"point": 1
+	},
+	{
+		"language": "clojure",
+		"description": "",
+		"image": "clojure 1.png",
+		"point": 1
+	},
+	{
+		"language": "csharp",
+		"description": "",
+		"image": "csharp 1.png",
+		"point": 1
+	},
+	{
+		"language": "css",
+		"description": "",
+		"image": "css 1.png",
+		"point": 1
+	},
+	{
+		"language": "dart",
+		"description": "",
+		"image": "dart 1.png",
+		"point": 1
+	},
+	{
+		"language": "elixir",
+		"description": "",
+		"image": "elixir 1.png",
+		"point": 1
+	},
+	{
+		"language": "go",
+		"description": "",
+		"image": "go 1.png",
+		"point": 1
+	},
+	{
+		"language": "html",
+		"description": "",
+		"image": "html 1.png",
+		"point": 1
+	},
+	{
+		"language": "java",
+		"description": "",
+		"image": "java 1.png",
+		"point": 1
+	},
+	{
+		"language": "javascript",
+		"description": "",
+		"image": "javascript 1.png",
+		"point": 1
+	},
+	{
+		"language": "kotlin",
+		"description": "",
+		"image": "kotlin 1.png",
+		"point": 1
+	},
+	{
+		"language": "objective-c",
+		"description": "",
+		"image": "objective-c 1.png",
+		"point": 1
+	},
+	{
+		"language": "php",
+		"description": "PHP: Hypertext Preprocessor, plus connu sous son sigle PHP (sigle auto-référentiel), est un langage de programmation libre, principalement utilisé pour produire des pages Web dynamiques via un serveur HTTP, mais pouvant également fonctionner comme n’importe quel langage interprété de façon locale. PHP est un langage impératif orienté objet. PHP a permis de créer un grand nombre de sites web célèbres, comme Facebook et Wikipédia. Il est considéré comme une des bases de la création de sites web dits dynamiques mais également des applications web.",
+		"image": "php 1.png",
+		"point": 1
+	},
+	{
+		"language": "powershell",
+		"description": "",
+		"image": "powershell 1.png",
+		"point": 1
+	},
+	{
+		"language": "python",
+		"description": "",
+		"image": "python 1.png",
+		"point": 1
+	},
+	{
+		"language": "r",
+		"description": "",
+		"image": "r 1.png",
+		"point": 1
+	},
+	{
+		"language": "ruby",
+		"description": "",
+		"image": "ruby 1.png",
+		"point": 1
+	},
+	{
+		"language": "rust",
+		"description": "",
+		"image": "rust 1.png",
+		"point": 1
+	},
+	{
+		"language": "scala",
+		"description": "",
+		"image": "scala 1.png",
+		"point": 1
+	},
+	{
+		"language": "sql",
+		"description": "",
+		"image": "sql 1.png",
+		"point": 1
+	},
+	{
+		"language": "swift",
+		"description": "",
+		"image": "swift 1.png",
+		"point": 1
+	},
+	{
+		"language": "typescript",
+		"description": "",
+		"image": "typescript 1.png",
+		"point": 1
+	},
+	{
+		"language": "vba",
+		"description": "",
+		"image": "vba 1.png",
+		"point": 1
+	},
+	{
+		"language": "web assembly",
+		"description": "",
+		"image": "webassembly 1.png",
+		"point": 1
+	}
+]
