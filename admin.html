@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Admin</title>
+
+		<!-- Icon de la page -->
+		<link
+			rel="shortcut icon"
+			href="/public/assets/logo-pop-code.png"
+			type="image/x-icon"
+		/>
+
+		<!-- Css globale -->
+		<link rel="stylesheet" href="/public/css/main.css" />
+
+		<!-- Css de la page -->
+		<link rel="stylesheet" href="/public/css/admin.css" />
+
+		<!-- Font "Space Grotesk" -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!-- Font "Ubuntu" -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!-- Font "Space Mono" -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<header>
+			<div class="navigationBox">
+				<div class="logo">
+					<svg
+						width="40"
+						height="40"
+						viewBox="0 0 40 40"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<rect
+							x="1"
+							y="1"
+							width="38"
+							height="38"
+							rx="19"
+							fill="#0E0B23"
+						/>
+						<rect
+							x="1"
+							y="1"
+							width="38"
+							height="38"
+							rx="19"
+							stroke="#5DE6FF"
+							stroke-width="2"
+						/>
+						<path
+							d="M12.097 24V15.6H15.553C16.081 15.6 16.547 15.706 16.951 15.918C17.355 16.13 17.671 16.428 17.899 16.812C18.127 17.196 18.241 17.652 18.241 18.18V18.348C18.241 18.868 18.123 19.322 17.887 19.71C17.651 20.098 17.331 20.398 16.927 20.61C16.523 20.822 16.065 20.928 15.553 20.928H13.681V24H12.097ZM13.681 19.488H15.397C15.773 19.488 16.077 19.384 16.309 19.176C16.541 18.968 16.657 18.684 16.657 18.324V18.204C16.657 17.844 16.541 17.56 16.309 17.352C16.077 17.144 15.773 17.04 15.397 17.04H13.681V19.488ZM23.737 24.168C22.697 24.168 21.873 23.878 21.265 23.298C20.657 22.718 20.353 21.888 20.353 20.808V18.792C20.353 17.712 20.657 16.882 21.265 16.302C21.873 15.722 22.697 15.432 23.737 15.432C24.769 15.432 25.567 15.714 26.131 16.278C26.695 16.842 26.977 17.616 26.977 18.6V18.672H25.417V18.552C25.417 18.056 25.279 17.648 25.003 17.328C24.727 17.008 24.305 16.848 23.737 16.848C23.177 16.848 22.737 17.02 22.417 17.364C22.097 17.708 21.937 18.176 21.937 18.768V20.832C21.937 21.416 22.097 21.882 22.417 22.23C22.737 22.578 23.177 22.752 23.737 22.752C24.305 22.752 24.727 22.59 25.003 22.266C25.279 21.942 25.417 21.536 25.417 21.048V20.832H26.977V21C26.977 21.984 26.695 22.758 26.131 23.322C25.567 23.886 24.769 24.168 23.737 24.168Z"
+							fill="#F8ACFF"
+						/>
+					</svg>
+					<div>
+						<h2>POPCODE</h2>
+						<h3>BACK-OFFICE</h3>
+					</div>
+				</div>
+				<div class="linksContainer">
+					<button>
+						<svg
+							width="14"
+							height="9"
+							viewBox="0 0 14 9"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								d="M1.51662 8.36669C1.09681 8.36669 0.739079 8.21886 0.443426 7.92321C0.147774 7.62755 -5.29289e-05 7.26982 -5.29289e-05 6.85002V1.51668C-5.29289e-05 1.09688 0.147774 0.739145 0.443426 0.443492C0.739079 0.147839 1.09681 1.23978e-05 1.51662 1.23978e-05H12.2471C12.6669 1.23978e-05 13.0246 0.147839 13.3202 0.443492C13.6159 0.739145 13.7637 1.09688 13.7637 1.51668V6.85002C13.7637 7.26982 13.6159 7.62755 13.3202 7.92321C13.0246 8.21886 12.6669 8.36669 12.2471 8.36669H1.51662ZM1.51662 6.85002H12.2471V1.51668H1.51662V6.85002ZM3.51662 6.18335H4.84995V4.85002H6.18328V3.51668H4.84995V2.18335H3.51662V3.51668H2.18328V4.85002H3.51662V6.18335ZM8.58039 6.18335C8.85816 6.18335 9.09428 6.08613 9.28872 5.89168C9.48316 5.69724 9.58039 5.46113 9.58039 5.18335C9.58039 4.90557 9.48316 4.66946 9.28872 4.47502C9.09428 4.28057 8.85816 4.18335 8.58039 4.18335C8.30261 4.18335 8.0665 4.28057 7.87205 4.47502C7.67761 4.66946 7.58039 4.90557 7.58039 5.18335C7.58039 5.46113 7.67761 5.69724 7.87205 5.89168C8.0665 6.08613 8.30261 6.18335 8.58039 6.18335ZM10.5804 4.18335C10.8582 4.18335 11.0943 4.08613 11.2887 3.89168C11.4832 3.69724 11.5804 3.46113 11.5804 3.18335C11.5804 2.90557 11.4832 2.66946 11.2887 2.47502C11.0943 2.28057 10.8582 2.18335 10.5804 2.18335C10.3026 2.18335 10.0665 2.28057 9.87205 2.47502C9.67761 2.66946 9.58039 2.90557 9.58039 3.18335C9.58039 3.46113 9.67761 3.69724 9.87205 3.89168C10.0665 4.08613 10.3026 4.18335 10.5804 4.18335ZM1.51662 6.85002V1.51668V6.85002Z"
+								fill="#5DE6FF"
+							/>
+						</svg>
+						<p>JEUX & VIES</p>
+					</button>
+					<label
+						style="
+							display: flex;
+							justify-content: center;
+							align-items: center;
+							gap: 12px;
+							margin-right: 32px;
+						"
+						for=""
+					>
+						<svg
+							width="11"
+							height="11"
+							viewBox="0 0 11 11"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								d="M8.1475 10.9377V6.07974H10.9377V10.9377H8.1475ZM4.07575 10.9377V2.86102e-05H6.86199V10.9377H4.07575ZM2.83718e-05 10.9377V3.33336H2.79025V10.9377H2.83718e-05Z"
+								fill="#D4C1D2"
+							/>
+						</svg>
+						<a href="">STATS JOUEURS</a>
+					</label>
+				</div>
+			</div>
+			<div
+				style="
+					display: flex;
+					flex-direction: column;
+					justify-content: center;
+					gap: 12px;
+				"
+			>
+				<hr />
+				<button class="open-game">
+					<p>OUVRIR LE JEU</p>
+					<svg
+						width="13"
+						height="13"
+						viewBox="0 0 13 13"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path
+							d="M1.51666 12.271C1.09685 12.271 0.73912 12.1232 0.443467 11.8275C0.147814 11.5319 -1.21593e-05 11.1741 -1.21593e-05 10.7543V1.51666C-1.21593e-05 1.09685 0.147814 0.73912 0.443467 0.443467C0.73912 0.147814 1.09685 -1.23978e-05 1.51666 -1.23978e-05H6.1355V1.51666H1.51666V10.7543H10.7543V6.1355H12.271V10.7543C12.271 11.1741 12.1232 11.5319 11.8275 11.8275C11.5319 12.1232 11.1741 12.271 10.7543 12.271H1.51666ZM4.72572 8.60217L3.66883 7.54528L9.69745 1.51666H7.46883V-1.23978e-05H12.271V4.80217H10.7543V2.57355L4.72572 8.60217Z"
+							fill="#D4C1D2"
+						/>
+					</svg>
+				</button>
+			</div>
+		</header>
+	</body>
+</html>

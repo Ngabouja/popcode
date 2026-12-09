@@ -64,6 +64,9 @@ final class LanguageModel
     // Get Language By Name - Allows you to find a language using its name (will return the first result)
     public function getLanguageByName(string $name): ?Language
     {
+        // if no name is provided, directly return null
+        if ($name === null) return null;
+
         // Search for any language with selected Name
         $stmt = $this->pdo->prepare("SELECT * FROM langage WHERE nom = ?");
         $stmt->execute([$name]);

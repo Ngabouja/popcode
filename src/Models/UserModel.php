@@ -37,6 +37,7 @@ class UserModel
         );
     }
 
+    // Get User by UUID
     public function getUserByUUID(string|null $UUID)
     {
         // if no UUID is provided, directly return null
