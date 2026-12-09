@@ -5,19 +5,23 @@ declare(strict_types=1);
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\Core\Router;
-use App\Controllers\APIController;
+
+use App\Controllers\LanguageController;
+use App\Controllers\RoundController;
+use App\Controllers\UserController;
 
 $router = new Router();
 
-$router->get('/api/languages', [APIController::class, 'getActiveLanguages']);
-$router->get('/api/languages/{info}', [APIController::class, 'getLanguageByInfo']);
-$router->post('/api/languages', [APIController::class, 'createLanguage']);
+$router->get('/api/languages', [LanguageController::class, 'getActiveLanguages']);
+$router->get('/api/languages/{info}', [LanguageController::class, 'getLanguageByInfo']);
+$router->post('/api/languages', [LanguageController::class, 'createLanguage']);
 
-$router->post('/api/users', [APIController::class, 'createUser']);
-$router->post('/api/auth/login', [APIController::class, 'authUser']);
-$router->post('/api/logout', [APIController::class, 'logout']);
+$router->post('/api/users', [UserController::class, 'createUser']);
+$router->post('/api/auth/login', [UserController::class, 'authUser']);
+$router->post('/api/logout', [UserController::class, 'logout']);
 
-$router->post('/api/game', [APIController::class, 'registerRound']);
+$router->post('/api/game', [RoundController::class, 'registerRound']);
+$router->patch('/api/game', [RoundController::class, 'checkLanguageValidity']);
 
 header("Access-Control-Allow-Origin: http://127.0.0.1:5500");
 header("Access-Control-Allow-Credentials: true");
@@ -38,7 +42,7 @@ if (str_starts_with($_SERVER['REQUEST_URI'] ?? '', '/api/')) {
 // 
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">

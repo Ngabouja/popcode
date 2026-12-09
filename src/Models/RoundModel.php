@@ -6,12 +6,14 @@ class RoundModel
 {
     private PDO $pdo; // database thingy
     private UserModel $userModel; // user model thingy
+    private LanguageModel $langModel; // user model thingy
 
     // Constructor
-    public function __construct(PDO $pdo, UserModel $userModel)
+    public function __construct(PDO $pdo, UserModel $userModel, LanguageModel $langModel)
     {
         $this->pdo = $pdo;
         $this->userModel = $userModel;
+        $this->langModel = $langModel;
     }
 
 
@@ -62,7 +64,8 @@ class RoundModel
                     0,
                     0,
                     $maxErrors,
-                    null
+                    null,
+                    sizeof($this->langModel->getActiveLanguages())
                 ),
                 "new" => true
             ];
@@ -95,10 +98,108 @@ class RoundModel
             (int) $result['points'],
             (int) $result['nb_erreurs'],
             (int) $result['nb_erreurs_max'],
-            $result['won'] === null ? null : (bool) $result['won'] // if it's null, it returns null, else, it returns true or false
+            $result['won'] === null ? null : (bool) $result['won'], // if it's null, it returns null, else, it returns true or false
+            sizeof($this->langModel->getActiveLanguages())
         );
     }
 
+    // Get Round by UUID
+    public function getRoundByUUID(string|null $UUID)
+    {
+        // if no UUID is provided, directly return null
+        if ($UUID === null) return null;
+
+        // Search for any round with selected UUID
+        $stmt = $this->pdo->prepare("SELECT * FROM partie WHERE uuid = ?");
+        $stmt->execute([$UUID]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        // If any, then return it
+        if ($row) {
+            // get the round's user
+            $userAccount = $this->userModel->getUserByUUID($row["id_utilisateur"]);
+
+            // return da fetched Round
+            return new Round(
+                $row['uuid'],
+                $userAccount,
+                (int) $row['points'],
+                (int) $row['nb_erreurs'],
+                (int) $row['nb_erreurs_max'],
+                $row['won'] === null ? null : (bool) $row['won'], // if it's null, it returns null, else, it returns true or false
+                sizeof($this->langModel->getActiveLanguages())
+            );
+        }
+        return null;
+    }
+
+    // Update Round
+    public function updateRound(Round $round): void
+    {
+        // Get all of the Round Data as an array
+        $data = $round->getRoundData();
+
+        // Update the round in da database
+        $sql = "UPDATE partie SET points = ?, nb_erreurs = ?, won = ? WHERE uuid = ?";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([
+            $data['points'],
+            $data['errors'],
+            $data['won'],
+            $data['uuid']
+        ]);
+
+        return;
+    }
+
+    // Check Found Language
+    public function checkFoundLanguage(Round $round, Language $lang): bool
+    {
+        // Get all of the Round & Language Data as an array
+        $roundData = $round->getRoundData();
+        $langData = $lang->getLanguageData();
+
+        // Get their IDs
+        $roundID = $roundData["uuid"];
+        $langID = $langData["id"];
+
+        // check found languages
+        $stmt = $this->pdo->prepare("SELECT * FROM date_trouves WHERE id_langage = ? AND id_partie = ?");
+        $stmt->execute([
+            $langID,
+            $roundID
+        ]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($result) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    // Update Found Language
+    public function updateFoundLanguage(Round $round, Language $lang): void
+    {
+        if ($this->checkFoundLanguage($round, $lang)) return;
+
+        // Get all of the Round & Language Data as an array
+        $roundData = $round->getRoundData();
+        $langData = $lang->getLanguageData();
+
+        $roundID = $roundData["uuid"];
+        $langID = $langData["id"];
+
+        // Add it to found languages
+        $sql = "INSERT INTO date_trouves (id_langage, id_partie) VALUES (?, ?)";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([
+            $langID,
+            $roundID
+        ]);
+
+        return;
+    }
 
     // Get Config
     private function getConfig(): array
