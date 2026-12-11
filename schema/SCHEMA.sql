@@ -69,6 +69,14 @@ CREATE TABLE IF NOT EXISTS config (
     valeur      JSON NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS log (
+    id                  INT AUTO_INCREMENT PRIMARY KEY,
+    date                TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_administrateur   VARCHAR(36) NOT NULL,
+    action              TEXT,
+    FOREIGN KEY (id_administrateur) REFERENCES administrateur(uuid)
+);
+
 -- also, ts wasn't made by ai, I wrote allat + the comments myself lmao
 
 -- shared account for guests, so they can play without having to create an account while the server is still able to communicate

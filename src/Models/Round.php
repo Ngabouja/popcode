@@ -2,7 +2,7 @@
 
 require_once __DIR__ . "/User.php";
 
-class Round
+final class Round
 {
     private string $UUID;
     private User $user;

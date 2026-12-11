@@ -2,7 +2,7 @@
 
 require_once 'Round.php';
 
-class RoundModel
+final class RoundModel
 {
     private PDO $pdo; // database thingy
     private UserModel $userModel; // user model thingy

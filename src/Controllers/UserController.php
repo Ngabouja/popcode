@@ -13,7 +13,7 @@ use RuntimeException;
 
 require_once __DIR__ . '/../Models/UserModel.php';
 
-final class UserController
+class UserController
 {
     private UserModel $model;
 
