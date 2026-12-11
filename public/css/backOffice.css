@@ -1,4 +1,4 @@
-* {
+*:not(dialog) {
   margin: 0;
   padding: 0;
 }
@@ -232,4 +232,16 @@ section {
   border: 1px solid #504250;
   padding: 12px;
   border-radius: 8px;
+}
+.choice:focus {
+  border: 1px solid #5de6ff;
+  color: #5de6ff;
+}
+.actif {
+  background-color: #35324b;
+  padding: 8px 12px;
+  color: #5de6ff;
+}
+h3 {
+  color: #d4c1d2;
 }
