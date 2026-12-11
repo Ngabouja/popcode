@@ -108,6 +108,14 @@ final class RoundController
                     $isActive = true;
                     break;
                 }
+                for ($j = 0; $j < sizeof($fetchedLang->getLanguageData()["alternatives"]); $j++) {
+                    for ($k = 0; $k < sizeof($activeLanguages[$i]->getLanguageData()["alternatives"]); $k++) {
+                        if ($fetchedLang->getLanguageData()["alternatives"][$j] == $activeLanguages[$i]->getLanguageData()["alternatives"][$k]) {
+                            $isActive = true;
+                            break;
+                        }
+                    }
+                }
             }
         }
 
