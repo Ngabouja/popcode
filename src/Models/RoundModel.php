@@ -155,6 +155,8 @@ class RoundModel
     // Check Found Language
     public function checkFoundLanguage(Round $round, Language $lang): bool
     {
+        if ($lang === null || $round === null) return false;
+
         // Get all of the Round & Language Data as an array
         $roundData = $round->getRoundData();
         $langData = $lang->getLanguageData();

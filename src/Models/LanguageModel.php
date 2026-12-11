@@ -84,6 +84,15 @@ final class LanguageModel
                 $this->getAlternatives($row['id']),
                 $row['actif']
             );
+        } else {
+            // Search for altenatives for the name
+            $stmt = $this->pdo->prepare("SELECT * FROM alternative WHERE valeur = ?");
+            $stmt->execute([$name]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($row) {
+                return $this->getLanguageById($row["id_langage"]);
+            }
         }
         return null;
     }
