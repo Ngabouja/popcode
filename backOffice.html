@@ -157,6 +157,14 @@
         </button>
       </div>
     </header>
+    <dialog>
+      <form action="">
+        <p>nom du language:</p>
+        <input type="text" id="langage" />
+        <p>description:</p>
+        <input type="description" />
+      </form>
+    </dialog>
     <main>
       <section>
         <div class="titre">
@@ -167,7 +175,7 @@
               l'interface « Recommencer ».
             </h3>
           </div>
-          <button class="add">+ AJOUTER UN NOM DE JEU</button>
+          <button class="add" id="dialog">+ AJOUTER UN NOM DE JEU</button>
         </div>
         <article>
           <div class="card1">
@@ -216,8 +224,21 @@
               <p style="color: #f8acff; font-weight: 600">&lt; &gt;</p>
             </div>
             <div class="middle-card2">
-              <p>27/27</p>
-              <p>27 zones liées dans la scène</p>
+              <p
+                style="
+                  font-family: Space Grotesk;
+                  font-weight: 700;
+                  font-style: Bold;
+                  font-size: 36px;
+
+                  line-height: 44px;
+                  letter-spacing: -0.5px;
+                  vertical-align: middle;
+                "
+              >
+                27/27
+              </p>
+              <p style="color: #bbd233">27 zones liées dans la scène</p>
             </div>
 
             <div class="bottom-card2">
@@ -275,5 +296,6 @@
         </table>
       </section>
     </main>
+    <script src="public/js/backoffice.js"></script>
   </body>
 </html>
