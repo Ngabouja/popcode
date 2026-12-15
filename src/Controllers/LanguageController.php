@@ -7,20 +7,24 @@ namespace App\Controllers;
 use App\Config\Database;
 
 use LanguageModel;
+use AdminModel;
 
 use PDOException;
 use RuntimeException;
 
 require_once __DIR__ . '/../Models/LanguageModel.php';
+require_once __DIR__ . '/../Models/AdminModel.php';
 
 final class LanguageController
 {
     private LanguageModel $model;
+    private AdminModel $adminModel;
 
     // Constructor
     public function __construct()
     {
         $this->model = new LanguageModel(Database::getConnection());
+        $this->adminModel = new AdminModel(Database::getConnection());
     }
 
     // Get Active Languages
@@ -69,11 +73,10 @@ final class LanguageController
         // max file size in MB (turns out you have to use define to declare constants inside a function)
         define('MAX_FILE_SIZE', 2);
 
-        $provided = $_SERVER['HTTP_UUID'] ?? '';
-        $expected = "0"; // to update once an actual admin system exists.
+        $account = $this->adminModel->getUserByUUID($_SERVER['HTTP_UUID']);
 
         // if it doesn't match or if the placeholder UUID doesn't exist, send status 401
-        if ($expected === '' || !($expected === $provided)) {
+        if ($_SERVER['HTTP_UUID'] === '' || $account === null) {
             http_response_code(401);
             echo json_encode(['error' => 'Unauthorized Access']);
             return;

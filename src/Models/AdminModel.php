@@ -1,6 +1,7 @@
 <?php
 
 require_once 'Admin.php';
+require_once 'UserModel.php';
 
 final class AdminModel extends UserModel
 {
@@ -35,7 +36,27 @@ final class AdminModel extends UserModel
     // Get Admin Log
     private function getAdminLogs(string $UUID): array
     {
-        return [];
+        // Get user's logs
+        $stmt = $this->pdo->prepare("SELECT * FROM log WHERE id_utilisateur = ?");
+        $stmt->execute();
+        $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return $logs;
+    }
+
+    // Create Log
+    public function createLog(string $UUID, string $action): void
+    {
+        // Create the log in da database
+        $sql = "INSERT INTO log (id_administrateur, action) VALUES (?, ?)";
+        $stmt = $this->pdo->prepare($sql);
+
+        $stmt->execute([
+            $UUID,
+            $action
+        ]);
+
+        return;
     }
 
     // Get User by UUID

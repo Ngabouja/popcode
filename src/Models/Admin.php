@@ -1,5 +1,7 @@
 <?php
 
+require_once 'User.php';
+
 final class Admin extends User
 {
     private string $email;

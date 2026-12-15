@@ -86,7 +86,7 @@ final class AdminController extends UserController
             // apparently, getting 23000 means it's already taken
             if ($err->getCode() === '23000') {
                 http_response_code(409);
-                echo json_encode(['error' => 'Username already taken']);
+                echo json_encode(['error' => 'Username already taken or E-Mail already in use']);
                 return;
             }
 
